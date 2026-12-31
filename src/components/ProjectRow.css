@@ -1,0 +1,125 @@
+.project {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+  padding-block: clamp(4rem, 11vh, 8rem);
+  border-top: 1px solid var(--faint);
+}
+
+.project:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.project--flip .project__media {
+  order: 2;
+}
+
+.project__media {
+  position: relative;
+  padding: 0 9% 7% 0;
+}
+
+.project--flip .project__media {
+  padding: 0 0 7% 9%;
+}
+
+.project__frame-link {
+  display: block;
+}
+
+.project .project__frame {
+  padding: 10px;
+}
+
+.project__frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 20px;
+}
+
+.project__phone-wrap {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 25%;
+}
+
+.project--flip .project__phone-wrap {
+  right: auto;
+  left: 0;
+}
+
+.project .project__phone {
+  padding: 7px;
+}
+
+.project__phone img {
+  width: 100%;
+  aspect-ratio: 9 / 19.5;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 28px;
+}
+
+.project__info > * + * {
+  margin-top: 1.1rem;
+}
+
+.project__num {
+  font: 600 clamp(1.4rem, 2vw, 1.8rem) / 1 var(--display);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.project__title {
+  margin-top: 0.5rem !important;
+  font: 600 clamp(2.2rem, 3.6vw, 3.6rem) / 1 var(--display);
+  letter-spacing: -0.045em;
+}
+
+.project__desc {
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.project__stack {
+  font: 500 12px/1.7 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.5);
+  white-space: pre-wrap;
+}
+
+.project__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  padding-top: 0.6rem;
+}
+
+@media (max-width: 900px) {
+  .project {
+    grid-template-columns: 1fr;
+  }
+
+  .project--flip .project__media {
+    order: 0;
+    padding: 0 9% 7% 0;
+  }
+
+  .project--flip .project__phone-wrap {
+    left: auto;
+    right: 0;
+  }
+
+  .project__phone-wrap {
+    width: 28%;
+  }
+}

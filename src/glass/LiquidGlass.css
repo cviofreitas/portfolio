@@ -1,0 +1,152 @@
+/* Liquid glass surface.
+   The layers sit at negative z-index inside an isolated root, so text and
+   other in-flow content always paint above the glass, never through it.
+   Layers, bottom to top: the backdrop (refracted or frosted), a tint for
+   legibility, a glare that follows the pointer, inner shine, and a 1px rim
+   whose brightest point turns toward the light. */
+
+.lg {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--lg-r, 28px);
+  color: var(--paper, #f2efe9);
+  box-shadow:
+    0 18px 50px -18px rgba(0, 0, 0, 0.55),
+    0 2px 8px -2px rgba(0, 0, 0, 0.25);
+}
+
+.lg > :where(:not(.lg__layer):not(.lg__defs)) {
+  position: relative;
+  z-index: 2;
+}
+
+.lg__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lg__layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.lg__fx {
+  z-index: -4;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(var(--lg-blur, 18px)) saturate(175%) brightness(1.05);
+  backdrop-filter: blur(var(--lg-blur, 18px)) saturate(175%) brightness(1.05);
+}
+
+.lg__tint {
+  z-index: -3;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 60%),
+    var(--lg-tint, rgba(16, 20, 24, 0.22));
+}
+
+.lg--refract .lg__tint {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 60%),
+    var(--lg-tint, rgba(16, 20, 24, 0.12));
+}
+
+.lg__glare {
+  z-index: -2;
+  opacity: calc(0.25 + var(--lg-near, 0.35) * 0.75);
+  background: radial-gradient(
+    160px circle at var(--lg-mx, 25%) var(--lg-my, 0%),
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0) 70%
+  );
+  transition: opacity 0.4s ease;
+}
+
+.lg__shine {
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 22px rgba(255, 255, 255, 0.05),
+    inset 0 -22px 30px -26px rgba(255, 255, 255, 0.35);
+}
+
+.lg__rim {
+  z-index: 1;
+  padding: 1px;
+  background: linear-gradient(
+    var(--lg-angle, 315deg),
+    rgba(255, 255, 255, calc(0.45 + var(--lg-near, 0.35) * 0.45)) 0%,
+    rgba(255, 255, 255, 0.14) 22%,
+    rgba(255, 255, 255, 0.02) 48%,
+    rgba(255, 255, 255, 0.10) 76%,
+    rgba(255, 255, 255, 0.38) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Flat glass: for surfaces over a plain background, where a backdrop blur
+   would be invisible but still cost a render pass on every frame. */
+.lg--flat .lg__fx {
+  display: none;
+}
+
+.lg--flat .lg__tint {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025) 60%),
+    var(--lg-tint, rgba(30, 36, 41, 0.55));
+}
+
+/* Interactive glass swells and brightens when pressed, like iOS controls. */
+.lg--interactive {
+  cursor: pointer;
+  transition:
+    transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.4s ease;
+}
+
+.lg--interactive:hover {
+  transform: scale(1.03);
+}
+
+.lg--interactive:active {
+  transform: scale(1.08);
+  transition-duration: 0.25s;
+}
+
+.lg--interactive:active .lg__tint {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.06) 60%),
+    var(--lg-tint, rgba(16, 20, 24, 0.12));
+}
+
+.lg--interactive:focus-visible {
+  outline: 2px solid var(--accent, #a9e4d7);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .lg__fx {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .lg__tint {
+    background: rgba(22, 27, 31, 0.94);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg--interactive,
+  .lg--interactive:hover,
+  .lg--interactive:active {
+    transform: none;
+    transition: none;
+  }
+}

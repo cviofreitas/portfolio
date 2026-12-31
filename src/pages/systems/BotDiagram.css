@@ -1,0 +1,464 @@
+.bd {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 420px);
+  height: min(84vh, 800px);
+  min-height: 640px;
+  border-radius: 36px;
+  overflow: clip;
+  isolation: isolate;
+  /* No dot grid here: the cube's own points are the only dots. */
+  background:
+    radial-gradient(60% 70% at 35% 45%, rgba(110, 90, 220, 0.18), transparent 70%),
+    radial-gradient(80% 80% at 40% 45%, #10142e, #06071a 85%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 40px 120px -40px rgba(0, 0, 0, 0.8);
+}
+
+.bd__canvas {
+  position: relative;
+  min-height: 0;
+}
+
+.bd__legend {
+  position: absolute;
+  left: 28px;
+  bottom: 22px;
+  font: 500 11px/1.4 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.42);
+  pointer-events: none;
+}
+
+/* ---------- In-scene labels ---------- */
+
+/* Section title: large headline type at the top of the stage (the cube
+   runs off the edges). It animates in once every point is connected. */
+.cube-label {
+  position: absolute;
+  top: 26px;
+  left: 40px;
+  z-index: 2;
+  margin: 0;
+  font: 600 clamp(2.2rem, 3.6vw, 3.4rem) / 1 var(--display);
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-shadow: 0 2px 30px rgba(10, 12, 40, 0.8);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cube-label.is-on {
+  opacity: 1;
+  animation: label-in 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.1) both;
+}
+
+@keyframes label-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* ---------- Strings and web ---------- */
+
+.bd__strings {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.bd__string {
+  fill: none;
+  stroke: #ffd2a6;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.bd__mesh {
+  fill: none;
+  stroke: #ffc995;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.bd__mesh--kept {
+  stroke: #ffe2c4;
+  stroke-width: 1.2;
+}
+
+.bd__string--kept {
+  stroke: #fff3e6;
+  stroke-width: 1.8;
+  filter: drop-shadow(0 0 4px rgba(255, 179, 107, 0.85));
+}
+
+/* ---------- The agent card ---------- */
+
+.bd-agent {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  z-index: 2;
+  width: 250px;
+  padding: 14px;
+  border-radius: 18px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, #1a1d36, #121429);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  transition: box-shadow 0.9s ease-out;
+  pointer-events: none;
+}
+
+.bd-agent.is-live {
+  box-shadow:
+    inset 0 0 0 1.5px #b48cff,
+    0 0 50px -10px rgba(180, 140, 255, 0.45),
+    0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  transition: box-shadow 0.25s ease-in;
+}
+
+.bd-agent__port {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #0d0f12;
+  box-shadow: 0 0 0 2px var(--accent);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.is-live .bd-agent__port {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent), 0 0 12px var(--accent);
+}
+
+.bd-agent__port--out {
+  left: auto;
+  right: -6px;
+}
+
+.bd__link {
+  fill: none;
+  stroke: #9fb2ff;
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.bd__pulse {
+  fill: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #9fb2ff);
+}
+
+.bd__chat-port {
+  position: absolute;
+  top: 50%;
+  left: -6px;
+  z-index: 3;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  background: #9fb2ff;
+  box-shadow: 0 0 0 2px #9fb2ff, 0 0 12px #9fb2ff;
+}
+
+.bd-agent__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 12px;
+}
+
+.bd-agent__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.is-live .bd-agent__dot {
+  animation: blink 0.6s ease-in-out infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.bd-agent__title {
+  font: 600 15px/1.2 var(--display);
+}
+
+.bd-agent__kind {
+  margin-left: auto;
+  font: 500 10.5px/1 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.45);
+}
+
+.bd-agent__log {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 118px;
+  padding: 9px 11px;
+  overflow: hidden;
+  border-radius: 11px;
+  background: rgba(0, 0, 0, 0.3);
+  font: 500 10.5px/1.6 var(--mono);
+  color: rgba(143, 168, 255, 0.85);
+}
+
+.bd-agent__line {
+  flex: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bd-agent__line:last-child::after {
+  content: '▍';
+  margin-left: 2px;
+  animation: blink 0.7s steps(1) infinite;
+}
+
+/* ---------- Chat ---------- */
+
+.bd .bd__chat {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  margin: 18px 18px 18px 0;
+  padding: 16px;
+  --lg-tint: rgba(18, 20, 44, 0.78);
+}
+
+.bd__chat-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 4px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bd__chat-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.bd__chat-title {
+  font: 600 15px/1 var(--display);
+}
+
+.bd__chat-tag {
+  margin-left: auto;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 239, 233, 0.4);
+}
+
+.bd__messages {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 2px;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.msg {
+  max-width: 88%;
+  padding: 10px 13px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  animation: msg-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.msg--user {
+  align-self: flex-end;
+  border-bottom-right-radius: 5px;
+  background: rgba(143, 168, 255, 0.16);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(143, 168, 255, 0.3);
+}
+
+.msg--agent {
+  align-self: flex-start;
+  border-bottom-left-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(242, 239, 233, 0.9);
+}
+
+.msg__sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 9px;
+  animation: msg-in 0.3s ease both;
+}
+
+.msg__sources span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(143, 168, 255, 0.1);
+  color: var(--accent);
+  font: 500 11px/1 var(--sans);
+}
+
+.msg--typing {
+  display: flex;
+  gap: 4px;
+  padding: 13px 14px;
+}
+
+.msg--typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(242, 239, 233, 0.6);
+  animation: dots 1s ease-in-out infinite;
+}
+
+.msg--typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.msg--typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes dots {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+.bd__suggest {
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.bd__chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.bd__chips button {
+  padding: 8px 11px;
+  border: 0;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(242, 239, 233, 0.7);
+  font: 400 13px/1.3 var(--sans);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bd__chips button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.bd__chips button.is-on {
+  background: rgba(143, 168, 255, 0.13);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(143, 168, 255, 0.4);
+}
+
+/* ---------- Smaller screens: chat goes under the cube ---------- */
+
+@media (max-width: 1000px) {
+  .bd {
+    grid-template-columns: 1fr;
+    height: auto;
+    min-height: 0;
+  }
+
+  .bd__canvas {
+    height: min(118vw, 580px);
+  }
+
+  .bd .bd__chat {
+    margin: 0 12px 12px;
+    height: 560px;
+  }
+
+  /* On narrow screens the agent card tucks into the bottom-right corner. */
+  .bd-agent {
+    top: auto;
+    right: 14px;
+    bottom: 14px;
+    width: 190px;
+    padding: 11px;
+    transform: none;
+  }
+
+  .bd-agent__log {
+    height: 76px;
+    font-size: 9.5px;
+  }
+
+  .bd__chat-port,
+  .bd-agent__port--out {
+    display: none;
+  }
+
+  .bd__legend {
+    display: none;
+  }
+
+}

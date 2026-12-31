@@ -1,0 +1,236 @@
+.gallery-hero {
+  position: relative;
+  height: 88svh;
+  min-height: 560px;
+  overflow: clip; /* clip, not hidden: hidden makes a scroll container, which breaks the parallax timelines */
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+}
+
+.gallery-hero__media {
+  position: absolute;
+  inset: 0 0 -35% 0;
+  z-index: -2;
+  will-change: transform;
+}
+
+.gallery-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: hero-settle 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.gallery-hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(11, 15, 18, 0.5) 0%, rgba(11, 15, 18, 0) 30%),
+    linear-gradient(180deg, rgba(11, 15, 18, 0) 40%, rgba(11, 15, 18, 0.6) 80%, var(--ink) 100%);
+}
+
+.gallery-hero__inner {
+  padding-bottom: clamp(2rem, 7vh, 4.5rem);
+  transform: translate3d(0, calc(var(--progress, 0) * -18vh), 0);
+  opacity: calc(1 - var(--progress, 0) * 1.6);
+}
+
+.gallery-hero__inner .eyebrow {
+  color: rgba(255, 255, 255, 0.82);
+  animation: fade-up 1s 0.5s both;
+}
+
+.gallery-hero__title {
+  margin-top: 0.15em;
+  font: 600 clamp(3.4rem, 12vw, 11rem) / 0.92 var(--display);
+  letter-spacing: -0.055em;
+  color: #fff;
+  animation: fade-up 1.2s 0.1s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+}
+
+.gallery-hero__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.gallery-hero__sub {
+  margin-top: 1.4rem;
+  max-width: 36ch;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.86);
+  animation: fade-up 1s 0.7s both;
+}
+
+/* Masonry columns keep each photo at its own shape. */
+.gallery {
+  columns: 3 340px;
+  column-gap: 16px;
+  padding-block: clamp(3rem, 8vh, 6rem) clamp(6rem, 14vh, 10rem);
+}
+
+.gallery__item {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--ink-2);
+  cursor: zoom-in;
+  break-inside: avoid;
+}
+
+.gallery__item img {
+  width: 100%;
+  height: auto;
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.6s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.gallery__item .gallery__caption {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 9px 14px;
+  font: 500 13px/1 var(--sans);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.gallery__item:hover .gallery__caption,
+.gallery__item:focus-visible .gallery__caption {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: none) {
+  .gallery__item .gallery__caption {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Lightbox ---------- */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  /* Room above for the close button and below for the caption pill. */
+  --lb-top: 84px;
+  --lb-bottom: 92px;
+  --lb-side: clamp(16px, 8vw, 120px);
+  padding: var(--lb-top) var(--lb-side) var(--lb-bottom);
+  background: rgba(8, 11, 13, 0.82);
+  -webkit-backdrop-filter: blur(24px) saturate(140%);
+  backdrop-filter: blur(24px) saturate(140%);
+  animation: lightbox-in 0.35s ease both;
+  touch-action: pan-y;
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Sized against the viewport, not the grid cell: a percentage height has
+   nothing to resolve against there, so tall photos used to overflow. */
+.lightbox__img {
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--lb-side));
+  max-height: calc(100svh - var(--lb-top) - var(--lb-bottom));
+  object-fit: contain;
+  border-radius: 18px;
+  box-shadow: 0 40px 120px -30px rgba(0, 0, 0, 0.8);
+  animation: photo-in 0.5s cubic-bezier(0.2, 0.85, 0.2, 1) both;
+  user-select: none;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.lightbox .lightbox__btn {
+  position: fixed;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: #fff;
+}
+
+.lightbox .lightbox__close {
+  top: max(20px, env(safe-area-inset-top));
+  right: 20px;
+}
+
+.lightbox .lightbox__prev {
+  left: 20px;
+  top: 50%;
+  margin-top: -27px;
+}
+
+.lightbox .lightbox__next {
+  right: 20px;
+  top: 50%;
+  margin-top: -27px;
+}
+
+.lightbox .lightbox__meta {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  font: 500 14px/1 var(--sans);
+  white-space: nowrap;
+}
+
+.lightbox__count {
+  font: 500 12px/1 var(--mono);
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 600px) {
+  .lightbox {
+    --lb-top: 88px;
+    --lb-bottom: 160px;
+    --lb-side: 16px;
+  }
+
+  .lightbox .lightbox__prev,
+  .lightbox .lightbox__next {
+    top: auto;
+    bottom: max(20px, env(safe-area-inset-bottom));
+    margin-top: 0;
+  }
+
+  .lightbox .lightbox__meta {
+    bottom: calc(max(20px, env(safe-area-inset-bottom)) + 70px);
+  }
+}

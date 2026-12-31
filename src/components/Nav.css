@@ -1,0 +1,106 @@
+.nav {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.nav::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: 110px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(11, 15, 18, 0.7) 0%, rgba(11, 15, 18, 0.35) 50%, rgba(11, 15, 18, 0) 100%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  -webkit-mask: linear-gradient(180deg, #000 35%, transparent);
+  mask: linear-gradient(180deg, #000 35%, transparent);
+}
+
+.nav__bar {
+  pointer-events: auto;
+  padding: 5px;
+  --lg-blur: 22px;
+  --lg-tint: rgba(14, 18, 22, 0.34);
+}
+
+.nav .nav__track {
+  position: relative;
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.nav__item {
+  position: relative;
+  z-index: 2;
+  width: 82px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: rgba(242, 239, 233, 0.72);
+  font: 500 14px/1 var(--sans);
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+  transition: color 0.3s ease;
+}
+
+.nav__item:hover,
+.nav__item.is-active {
+  color: #fff;
+}
+
+.nav__item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.nav .nav__lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    0 6px 18px -6px rgba(0, 0, 0, 0.45),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --lg-tint: rgba(255, 255, 255, 0.08);
+  transition: transform 0.6s cubic-bezier(0.3, 1.45, 0.5, 1);
+  will-change: transform;
+}
+
+.nav .nav__lens.is-lifted {
+  --lg-tint: rgba(255, 255, 255, 0.02);
+  transition: transform 0.14s ease-out;
+  box-shadow:
+    0 14px 30px -10px rgba(0, 0, 0, 0.55),
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
+}
+
+/* Browsers without refraction can't magnify through the lens, so give the
+   selected tab a soft fill instead. */
+.nav .nav__lens:not(.lg--refract) {
+  --lg-tint: rgba(255, 255, 255, 0.14);
+}
+
+@media (max-width: 480px) {
+  .nav__item {
+    width: 66px;
+    height: 38px;
+    font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav .nav__lens {
+    transition: none;
+  }
+}

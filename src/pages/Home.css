@@ -1,0 +1,538 @@
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  min-height: 100svh;
+  overflow: clip; /* clip, not hidden: hidden makes a scroll container, which breaks the parallax timelines */
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  padding-block: clamp(110px, 16vh, 150px) clamp(56px, 9vh, 96px);
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0 0 -35% 0;
+  z-index: -2;
+  will-change: transform;
+}
+
+.hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(calc(1.04 + var(--progress, 0) * 0.12));
+  animation: hero-settle 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes hero-settle {
+  from {
+    scale: 1.18;
+    opacity: 0;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+.hero__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(11, 15, 18, 0.72) 0%, rgba(11, 15, 18, 0.35) 55%, rgba(11, 15, 18, 0.15) 100%),
+    linear-gradient(180deg, rgba(11, 15, 18, 0) 55%, rgba(11, 15, 18, 0.6) 85%, var(--ink) 100%);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: center;
+}
+
+.hero__copy {
+  transform: translate3d(0, calc(var(--progress, 0) * -12vh), 0);
+  opacity: calc(1 - var(--progress, 0) * 1.4);
+}
+
+.hero__copy > * {
+  animation: fade-up 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.hero__copy > :nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.hero__copy > :nth-child(3) {
+  animation-delay: 0.22s;
+}
+
+.hero__copy > :nth-child(4) {
+  animation-delay: 0.34s;
+}
+
+.hero .hero__hello {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  font: 500 15px/1 var(--sans);
+  color: #fff;
+  --lg-tint: rgba(12, 16, 20, 0.3);
+}
+
+.hero__title {
+  margin-top: 1.6rem;
+  font: 600 clamp(2.9rem, 5.8vw, 5.9rem) / 0.98 var(--display);
+  letter-spacing: -0.045em;
+  color: #fff;
+  text-wrap: balance;
+  max-width: 13em;
+}
+
+.hero__intro {
+  margin-top: 1.6rem;
+  max-width: 33em;
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero__actions {
+  margin-top: 2.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero__portrait {
+  position: relative;
+  justify-self: end;
+  width: 100%;
+  max-width: 470px;
+  animation: portrait-in 1.4s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes portrait-in {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+.hero__glow {
+  position: absolute;
+  inset: 8% -12% 0;
+  z-index: 0;
+  background:
+    radial-gradient(closest-side at 35% 35%, rgba(169, 228, 215, 0.3), transparent),
+    radial-gradient(closest-side at 70% 80%, rgba(255, 166, 110, 0.22), transparent);
+  filter: blur(30px);
+}
+
+.hero__frame-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero .hero__frame {
+  padding: 12px;
+}
+
+.hero__frame img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 30px;
+}
+
+.hero__tag-wrap {
+  position: absolute;
+  left: -10%;
+  top: 11%;
+  z-index: 2;
+}
+
+.hero .hero__tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  font: 500 14px/1 var(--sans);
+  white-space: nowrap;
+  --lg-tint: rgba(12, 16, 20, 0.5);
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+/* ---------- About ---------- */
+
+.about {
+  overflow-x: clip;
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: center;
+}
+
+.about__copy .display {
+  margin-top: 1.1rem;
+}
+
+.lede {
+  margin-top: 1.8rem;
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.55;
+  color: var(--paper);
+  max-width: 34em;
+}
+
+.about .about__panel {
+  padding: clamp(28px, 3.5vw, 44px);
+  --lg-blur: 26px;
+}
+
+.about__panel::before {
+  content: '';
+  position: absolute;
+  inset: -20% -10%;
+  z-index: -10;
+  background:
+    radial-gradient(closest-side at 25% 30%, rgba(169, 228, 215, 0.18), transparent),
+    radial-gradient(closest-side at 80% 85%, rgba(255, 166, 110, 0.14), transparent);
+  filter: blur(30px);
+}
+
+.about__panel p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.about__panel strong {
+  color: var(--paper);
+  font-weight: 500;
+}
+
+.about__tools {
+  margin-top: 2rem;
+}
+
+.skills {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills .chip {
+  display: inline-block;
+  padding: 9px 15px;
+  font: 500 13px/1 var(--sans);
+  --lg-blur: 10px;
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------- Photo bands ---------- */
+
+.band {
+  position: relative;
+  min-height: 92vh;
+  display: grid;
+  align-items: center;
+  overflow: clip; /* clip, not hidden: hidden makes a scroll container, which breaks the parallax timelines */
+  isolation: isolate;
+  padding-block: 14vh;
+}
+
+.band--tall {
+  min-height: 110vh;
+}
+
+.band__media {
+  position: absolute;
+  inset: -30% 0;
+  z-index: -2;
+  will-change: transform;
+}
+
+.band__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.band__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    var(--ink) 0%,
+    rgba(11, 15, 18, 0.25) 16%,
+    rgba(11, 15, 18, 0.1) 50%,
+    rgba(11, 15, 18, 0.25) 84%,
+    var(--ink) 100%
+  );
+}
+
+.band__shade--soft {
+  background: linear-gradient(
+    180deg,
+    var(--ink) 0%,
+    rgba(11, 15, 18, 0.2) 18%,
+    rgba(11, 15, 18, 0) 50%,
+    rgba(11, 15, 18, 0.3) 84%,
+    var(--ink) 100%
+  );
+}
+
+.band__inner {
+  display: flex;
+  justify-content: center;
+}
+
+.band__inner--start {
+  justify-content: flex-start;
+}
+
+.quote {
+  max-width: 1000px;
+  padding: clamp(32px, 5vw, 64px);
+}
+
+.quote blockquote {
+  margin: 0;
+  font: 500 clamp(1.8rem, 3.5vw, 3.3rem) / 1.12 var(--display);
+  letter-spacing: -0.035em;
+  text-align: center;
+  color: #fff;
+  text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.3);
+}
+
+.photo-card {
+  max-width: 560px;
+  padding: clamp(28px, 4vw, 46px);
+}
+
+.photo-card > * + * {
+  margin-top: 1.2rem;
+}
+
+.photo-card .display {
+  margin-top: 0.8rem;
+}
+
+.photo-card p:not(.eyebrow) {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.photo-card__strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 1.6rem !important;
+}
+
+.photo-card__strip img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.photo-card .button {
+  margin-top: 1.8rem;
+}
+
+.photo-card .eyebrow {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ---------- Work ---------- */
+
+.work {
+  overflow: clip; /* clip, not hidden: hidden makes a scroll container, which breaks the parallax timelines */
+}
+
+.work::before,
+.contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(40% 25% at 88% 10%, rgba(169, 228, 215, 0.1), transparent 70%),
+    radial-gradient(35% 22% at 8% 55%, rgba(255, 160, 100, 0.08), transparent 70%),
+    radial-gradient(40% 25% at 82% 92%, rgba(130, 150, 255, 0.09), transparent 70%);
+}
+
+.contact::before {
+  background:
+    radial-gradient(45% 45% at 15% 70%, rgba(169, 228, 215, 0.12), transparent 70%),
+    radial-gradient(35% 40% at 85% 30%, rgba(255, 160, 100, 0.08), transparent 70%);
+}
+
+.work .container,
+.contact .container {
+  position: relative;
+}
+
+.section__head {
+  margin-bottom: clamp(3rem, 9vh, 6.5rem);
+}
+
+.section__head .display {
+  margin-top: 1rem;
+}
+
+.section__head--small {
+  margin-top: clamp(5rem, 12vh, 9rem);
+  margin-bottom: 2.5rem;
+}
+
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.mini-grid .mini {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  --lg-blur: 24px;
+}
+
+.mini__shot img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 18px;
+}
+
+.mini__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 12px 10px;
+}
+
+.mini h4 {
+  font: 600 1.5rem / 1.1 var(--display);
+  letter-spacing: -0.03em;
+}
+
+.mini__body p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.mini__links {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 18px;
+}
+
+.mini__links a {
+  font: 500 14px/1 var(--sans);
+  text-decoration: none;
+  color: var(--paper);
+  opacity: 0.8;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.mini__links a:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  padding-bottom: 0;
+  overflow: clip; /* clip, not hidden: hidden makes a scroll container, which breaks the parallax timelines */
+}
+
+.contact__title {
+  margin-top: 1.5rem;
+  font: 600 clamp(3rem, 8.6vw, 8.5rem) / 0.95 var(--display);
+  letter-spacing: -0.05em;
+  max-width: 11em;
+}
+
+.contact__links {
+  margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(5rem, 14vh, 9rem);
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--faint);
+  font: 500 12px/1.4 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 900px) {
+  .hero__grid,
+  .about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__portrait {
+    justify-self: center;
+    max-width: 400px;
+  }
+
+  .hero__tag-wrap {
+    left: -4%;
+  }
+
+  .band {
+    min-height: 80vh;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__actions .button {
+    flex: 1;
+    justify-content: center;
+    padding-inline: 16px;
+  }
+
+  .photo-card__strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer {
+    flex-direction: column;
+  }
+}
