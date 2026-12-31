@@ -12,7 +12,7 @@ export default function SupportBotPage() {
           A support agent that knows a 1.1M-token manual <em>without reading all of it.</em>
         </>
       }
-      intro="I designed the assistant my team asks “how do I…” questions in chat. Every answer has to come from our support knowledge base, which outgrew what a model can read at once. So instead of sending everything, the model navigates a map and reads only the sections it needs."
+      intro="I designed an AI assistant that answers my team’s “how do I…” questions in chat. Every answer has to come from our support knowledge base, which grew too large for a model to read at once. So instead of sending everything, the model navigates a map and reads only the sections it needs."
       stack={['TypeScript', 'Node.js', 'LLM tool use', 'Cached context', 'CI-gated knowledge base']}
       note="Illustrative replay: the questions, answers and themes are made up and hard-coded. The way it routes a question and reads only what it needs is the real design."
       stage={<BotDiagram />}
