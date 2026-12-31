@@ -155,15 +155,22 @@ a.lg {
     view-timeline: --parallax block;
   }
 
+  /* Longhands only: the production minifier moves an \`animation\`
+     shorthand after \`animation-timeline\`, and the shorthand resets the
+     timeline, so the parallax would run as an instant time animation. */
   [data-speed] {
-    animation: parallax-shift linear both;
+    animation-name: parallax-shift;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: --parallax;
     animation-range: cover 0% cover 100%;
   }
 
   .hero__copy,
   .gallery-hero__inner {
-    animation: hero-leave linear both;
+    animation-name: hero-leave;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
     animation-timeline: scroll(root);
     animation-range: 0 100vh;
   }
